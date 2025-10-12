@@ -11,7 +11,7 @@ interface MealsSectionProps {
   onChange: (item: MealItem, value: string) => void;
 }
 
-const Meals: React.FC<MealsSectionProps> = ({ data, onChange }) => {
+export default function Meals({ data, onChange }: MealsSectionProps) {
   return (
     <section>
       <h3>Meals Selection</h3>
@@ -32,6 +32,8 @@ const Meals: React.FC<MealsSectionProps> = ({ data, onChange }) => {
       ))}
     </section>
   );
-};
+}
 
-export default Meals;
+
+
+
