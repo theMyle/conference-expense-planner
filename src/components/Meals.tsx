@@ -1,18 +1,25 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 
 interface MealItem {
   name: string;
   price: number;
+  selected?: boolean;
   quantity?: number;
 }
 
 interface MealsProps {
   data?: MealItem[];
+  maxPeople?: number;
   onChange?: (updatedMeals: MealItem[], totalCost: number) => void;
 }
 
-const Meals: React.FC<MealsProps> = ({ data = [], onChange }) => {
-  // Default meals if App passes an empty array
+const formatCurrency = (n: number) =>
+  n.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+const Meals: React.FC<MealsProps> = ({ data, maxPeople = 20, onChange }) => {
   const defaultMeals: MealItem[] = [
     { name: "Breakfast", price: 50 },
     { name: "Lunch", price: 60 },
@@ -20,71 +27,118 @@ const Meals: React.FC<MealsProps> = ({ data = [], onChange }) => {
     { name: "Dinner", price: 70 },
   ];
 
-  const [meals, setMeals] = useState<MealItem[]>(
-    data.length > 0 ? data : defaultMeals
+  const initialMeals = useMemo(
+    () =>
+      (data && data.length > 0 ? data : defaultMeals).map((m) => ({
+        ...m,
+        selected: !!m.selected,
+        quantity: m.quantity ?? 0,
+      })),
+    [data]
   );
-  const [totalCost, setTotalCost] = useState<number>(0);
 
-  // Calculate total whenever selections change
+  const [meals, setMeals] = useState<MealItem[]>(initialMeals);
+  const [numPeople, setNumPeople] = useState<number>(0);
+
+  const totalCost = useMemo(
+    () =>
+      meals.reduce(
+        (sum, meal) => sum + (meal.selected ? numPeople * meal.price : 0),
+        0
+      ),
+    [meals, numPeople]
+  );
+
   useEffect(() => {
-    const total = meals.reduce(
-      (sum, meal) => sum + (meal.quantity || 0) * meal.price,
-      0
-    );
-    setTotalCost(total);
-    if (onChange) onChange(meals, total);
-  }, [meals, onChange]);
+    const updatedMeals = meals.map((meal) => ({
+      ...meal,
+      quantity: meal.selected ? numPeople : 0,
+    }));
+    onChange?.(updatedMeals, totalCost);
+  }, [meals, numPeople, totalCost, onChange]);
 
-  // Handle dropdown changes
-  const handleSelectChange = (mealName: string, value: string) => {
-    const updated = meals.map((meal) =>
-      meal.name === mealName
-        ? { ...meal, quantity: parseInt(value) || 0 }
-        : meal
+  const toggleMeal = (mealName: string) => {
+    setMeals((prev) =>
+      prev.map((m) =>
+        m.name === mealName ? { ...m, selected: !m.selected } : m
+      )
     );
-    setMeals(updated);
+  };
+
+  const handleNumPeopleChange = (value: string) => {
+    const parsed = parseInt(value, 10);
+    const newValue = Number.isNaN(parsed) ? 0 : Math.min(Math.max(parsed, 0), maxPeople);
+    setNumPeople(newValue);
   };
 
   return (
-    <section className="bg-gray-50 p-8 rounded-xl shadow-md max-w-lg mx-auto my-10">
-      <h2 className="text-2xl font-semibold text-center text-blue-700 mb-6">
+    <section className="max-w-lg mx-auto my-10">
+      <h2 className="text-2xl font-semibold text-center text-sky-700 mb-6">
         Meals Selection
       </h2>
 
-      <div className="space-y-5">
-        {meals.map((meal) => (
-          <div
-            key={meal.name}
-            className="flex justify-between items-center bg-white p-4 rounded-lg shadow-sm border border-gray-200"
-          >
-            <div>
-              <p className="font-medium text-gray-800">{meal.name}</p>
-              <p className="text-sm text-gray-500">
-                ${meal.price} per person
-              </p>
-            </div>
-
-            <select
-              value={meal.quantity ?? ""}
-              onChange={(e) => handleSelectChange(meal.name, e.target.value)}
-              className="border border-gray-300 rounded-md px-3 py-1 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="">Select</option>
-              {[...Array(21).keys()].map((num) => (
-                <option key={num} value={num}>
-                  {num}
-                </option>
-              ))}
-            </select>
-          </div>
-        ))}
+      {/* Number of people dropdown */}
+      <div className="flex items-center justify-center mb-6">
+        <label htmlFor="numPeople" className="mr-3 font-medium text-sky-700">
+          Number of people:
+        </label>
+        <select
+          id="numPeople"
+          value={numPeople}
+          onChange={(e) => handleNumPeopleChange(e.target.value)}
+          className="border border-sky-400 rounded px-3 py-2 text-black font-medium bg-white focus:outline-none focus:ring-2 focus:ring-sky-400"
+          aria-label="Select number of people"
+        >
+          {[...Array(maxPeople + 1).keys()].map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+        </select>
       </div>
 
-      <div className="mt-8 text-center bg-white p-4 rounded-lg border border-gray-200">
-        <p className="text-lg font-semibold text-gray-800">
-          Total Cost:{" "}
-          <span className="text-blue-600">${totalCost.toLocaleString()}</span>
-        </p>
+      {/* Meal list with checkboxes and per-meal subtotal */}
+      <div className="space-y-4">
+        {meals.map((meal) => {
+          const subtotal = meal.selected ? numPeople * meal.price : 0;
+          return (
+            <div
+              key={meal.name}
+              className="flex justify-between items-center bg-white p-4 rounded-lg shadow-sm border border-sky-200"
+            >
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={meal.selected}
+                  onChange={() => toggleMeal(meal.name)}
+                  className="w-5 h-5 text-sky-600 accent-sky-600"
+                  aria-label={`Select ${meal.name}`}
+                />
+                <div>
+                  <div className="font-medium text-sky-800">{meal.name}</div>
+                  <div className="text-sm text-sky-600">
+                    ${formatCurrency(meal.price)} per person
+                  </div>
+                </div>
+              </label>
+
+              <div className="text-right">
+                <div className="text-xs text-sky-500">Subtotal</div>
+                <div className="font-semibold text-sky-700">
+                  ${formatCurrency(subtotal)}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Total */}
+      <div className="mt-6 bg-white p-4 rounded-lg border border-sky-200 text-center">
+        <div className="text-sm text-sky-600">Total Cost</div>
+        <div className="text-xl font-bold text-sky-700">
+          ${formatCurrency(totalCost)}
+        </div>
       </div>
     </section>
   );
