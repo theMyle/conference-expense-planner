@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Home from './components/Home.tsx'
 import Meals from './components/Meals.tsx'
-<<<<<<< HEAD
 import type { MealItem } from './components/Meals.tsx';
 
 const sampleMeals: MealItem[] = [
@@ -9,8 +8,6 @@ const sampleMeals: MealItem[] = [
   { name: "Lunch", price: 65, selected: false },
   { name: "Dinner", price: 70, selected: false },
 ]
-=======
->>>>>>> origin/master
 
 function App() {
   const [meals, setMeals] = useState<MealItem[]>(sampleMeals);
@@ -27,7 +24,6 @@ function App() {
 
   return (
     <>
-<<<<<<< HEAD
       <Home />
 
       <div>
@@ -37,11 +33,6 @@ function App() {
           onChangeMealSelected={handleMealChange}
           onChangeNumberOfPeople={setNumberOfPeople} />
       </div>
-=======
-      
-      <Meals data={[]} onChange={() => {}} />
-      
->>>>>>> origin/master
     </>
   )
 }
