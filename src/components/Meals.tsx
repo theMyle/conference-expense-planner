@@ -28,15 +28,16 @@ export default function Meals(
       <div className="flex flex-col items-center justify-center pt-15 gap-10">
         {/* number of people */}
         <div className="flex gap-5 items-center">
-          <label htmlFor="nop" className="font-bold text-white">Number of People</label>
+          <label htmlFor="nop" className="font-bold text-[#f3deb2]">Number of People</label>
           <input
             type="number"
             id="nop"
-            className="bg-white rounded focus:outline-none px-4 py-2"
+            className=" rounded focus:outline-none px-4 py-2 text-[#f3deb2] w-32 border-2 border-[#61534e] bg-[#232229] font-semibold"
             value={numberOfPeople}
             onChange={(e) => {
               onChangeNumberOfPeople(Number(e.target.value));
             }}
+            min={0}
           />
         </div>
 
@@ -54,7 +55,7 @@ export default function Meals(
 
         {/* Cost summary */}
         <div className="flex-0">
-          <p className="text-2xl text-black bg-white px-4 py-2 inline-block rounded">Total Cost: {data
+          <p className="p-4 px-8 rounded-4xl text-lg m-8 bg-[#232229] text-[#f3deb2] font-bold border-2 border-[#61534e]">Total Cost: ${data
             .filter((meal) => meal.selected)
             .reduce((sum, meal) => sum + (numberOfPeople * meal.price), 0)
           }</p>
@@ -78,7 +79,7 @@ function MealListing({ meal, index, onChangeMealSelected }: MealListingProps) {
 
   return (
     <div
-      className="bg-white p-2 px-4 rounded min-w-30 flex items-center gap-4"
+      className="border-2 border-[#61534e] bg-[#232229] text-[#f3deb2] p-2 px-4 rounded min-w-30 flex items-center gap-4 text-lg"
       onClick={() => handleClick()}
     >
       <input
