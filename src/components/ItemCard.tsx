@@ -1,153 +1,47 @@
-import React, { useState } from 'react';
 
 type ItemCardProps = {
     name: string;
     capacity?: number;
     price: number;
+    image?: string;
     quantity: number;
-    quantityOnChange: (idx: number) => void;
-}
+    quantityOnChange: (newQuantity: number) => void;
+};
 
-export default function ItemCard() {
-    // Constant for quantity of the item
-    const [quantity, setQuantity] = useState(3);
-    //------------------------------------------------------
-    // Constant for hover effects of buttons
-    const [isHoveredMinus, setIsHoveredMinus] = useState(false);
-    const [isHoveredPlus, setIsHoveredPlus] = useState(false);
-    //------------------------------------------------------
-    // Constant for plus and minus buttons
-    const handleIncrement = () => {
-        setQuantity(prevQuantity => prevQuantity + 1);
-    };
-    // +
-    const handleDecrement = () => {
-        if (quantity > 0) {
-            setQuantity(prevQuantity => prevQuantity - 1);
-        }
-    };
-    //------------------------------------------------------
-    //Constants for image card display
-    const cardStyle = {
-        width: '250px',
-        border: '1px solid #e0e0e0',
-        borderRadius: '12px',
-        boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
-        fontFamily: 'Arial, sans-serif',
-        textAlign: 'center' as const,
-        backgroundColor: '#ffffff',
-    };
-    // +
-    const imageStyle = {
-        width: '100%',
-        height: '150px',
-        objectFit: 'cover' as const,
-    };
-    // +
-    const contentStyle = {
-        padding: '16px',
-    };
-    // +
-    const titleStyle = {
-        fontSize: '1.25rem',
-        fontWeight: 'bold',
-        margin: '10px 0 5px 0',
-        color: '#333',
-    };
-    // +
-    const capacityStyle = {
-        fontSize: '1rem',
-        margin: '0 0 15px 0',
-        color: '#666',
-    };
-    // +
-    const priceStyle = {
-        fontSize: '1.1rem',
-        fontWeight: 'bold',
-        margin: '0 0 20px 0',
-        color: '#444',
-    };
-    // +
-    const controlsStyle = {
-        display: 'flex' as const,
-        justifyContent: 'center' as const,
-        alignItems: 'center' as const,
-        gap: '20px',
-    };
-    // +
-    const quantityTextStyle = {
-        fontSize: '1.2rem',
-        fontWeight: 'bold' as const,
-        minWidth: '20px',
-        color: "black",
-    };
-    //------------------------------------------------------
-    //Constants for plus and minus buttons hover style
-    const buttonStyleMinus = {
-        backgroundColor: isHoveredMinus ? "rgb(72, 203, 255)" : "rgb(18, 168, 228)",
-        border: "none",
-        borderRadius: "10px",
-        padding: "12px 16px",
-        cursor: "pointer" as const,
-        transition: "background-color 0.3s ease",
+import React from 'react';
 
-    };
-    // +
-    const buttonStylePlus = {
-        backgroundColor: isHoveredPlus ? "rgb(94, 94, 255)" : "rgb(38, 38, 219)",
-        border: "none",
-        borderRadius: "10px",
-        padding: "12px 16px",
-        cursor: "pointer" as const,
-        transition: "background-color 0.3s ease",
-    };
-    //------------------------------------------------------
+export default function ItemCard({ name, capacity, price, image, quantity, quantityOnChange }: ItemCardProps) {
+    const handleIncrement = () => quantityOnChange(quantity + 1);
+    const handleDecrement = () => quantityOnChange(quantity > 0 ? quantity - 1 : 0);
+
     return (
-        // Whole card container
-        <div style={cardStyle}>
-            {/* Image of item */}
+        <div className="w-64 bg-[#282229] rounded-2xl shadow-lg border border-[#61534e] text-[#F7EAD7] font-sans text-center flex flex-col overflow-hidden">
             <img
-                src="image here"
-                style={imageStyle}
+                src={image || '/public/icons/default-item.png'}
+                alt={name}
+                className="w-full h-36 object-cover bg-[#232229] p-2 rounded-2xl"
             />
-            {/* ------------------------------------------ */}
-            {/* Text details of item */}
-            <div style={contentStyle}>
-                <h3 style={titleStyle}>name here</h3>
-                <p style={capacityStyle}>(Capacity: number)</p>
-                <p style={priceStyle}>price here</p>
-                {/* ------------------------------------------ */}
-                <div style={controlsStyle}>
-                    {/* Minus Button */}
+            <div className="p-5 flex flex-col gap-2">
+                <h3 className="text-xl font-bold mb-1 text-[#F7EAD7]">{name}</h3>
+                {capacity !== undefined && (
+                    <p className="text-sm text-[#e99d7e]">Capacity: {capacity}</p>
+                )}
+                <p className="text-lg font-bold text-[#DF8B64]">${price}</p>
+                <div className="flex items-center justify-center gap-4 mt-2">
                     <button
-                        style={buttonStyleMinus}
-                        onMouseEnter={() => setIsHoveredMinus(true)}
-                        onMouseLeave={() => setIsHoveredMinus(false)}
+                        className="bg-[#e99d7e] hover:bg-[#DF8B64] active:bg-[#c97a4c] text-[#1C1C1C] font-bold rounded-xl px-4 py-2 transition-colors"
                         onClick={handleDecrement}
+                        aria-label="Decrease quantity"
                     >
-                        <img
-                            src="icons/minus-button.svg"
-                            alt="remove quantity"
-                            height="10"
-                            width="10"
-                        />
+                        <img src="/public/icons/minus-button.svg" alt="remove quantity" className="w-4 h-4" />
                     </button>
-                    {/* ------------------------------------------ */}
-                    <span style={quantityTextStyle}>{quantity}</span>
-                    {/* ------------------------------------------ */}
-                    {/* Plus Button */}
+                    <span className="text-lg font-bold min-w-[24px]">{quantity}</span>
                     <button
-                        style={buttonStylePlus}
-                        onMouseEnter={() => setIsHoveredPlus(true)}
-                        onMouseLeave={() => setIsHoveredPlus(false)}
+                        className="bg-[#e99d7e] hover:bg-[#DF8B64] active:bg-[#c97a4c] text-[#1C1C1C] font-bold rounded-xl px-4 py-2 transition-colors"
                         onClick={handleIncrement}
+                        aria-label="Increase quantity"
                     >
-                        <img
-                            src="icons/plus-button.svg"
-                            alt="add quantity"
-                            height="10"
-                            width="10"
-                        />
+                        <img src="/public/icons/plus-button.svg" alt="add quantity" className="w-4 h-4" />
                     </button>
                 </div>
             </div>

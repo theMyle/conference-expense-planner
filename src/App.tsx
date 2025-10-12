@@ -5,14 +5,13 @@ import type { MealItem } from './components/Meals.tsx';
 import NavBar from './components/NavBar.tsx';
 import Venue from './components/Venue.tsx';
 
-const sampleMeals: MealItem[] = [
-  { name: "Breakfast", price: 50, selected: false },
-  { name: "Lunch", price: 65, selected: false },
-  { name: "Dinner", price: 70, selected: false },
-]
+// data
+import mealItems from './data/mealItems.ts'
+// import venueItems from './data/venueItems.ts'
+// import addonItems from './data/addonItems.ts'
 
 function App() {
-  const [meals, setMeals] = useState<MealItem[]>(sampleMeals);
+  const [meals, setMeals] = useState<MealItem[]>(mealItems);
   const [numberOfPeople, setNumberOfPeople] = useState(0);
   const [isHome, setIsHome] = useState(true);
   const [route, setRoute] = useState<'venue' | 'addons' | 'meals'>('venue');
