@@ -12,6 +12,7 @@ const sampleMeals: MealItem[] = [
 function App() {
   const [meals, setMeals] = useState<MealItem[]>(sampleMeals);
   const [numberOfPeople, setNumberOfPeople] = useState(0);
+  const [isHome, setIsHome] = useState(true);
 
   const handleMealChange = (index: number) => {
     setMeals(prevmeals => {
@@ -22,17 +23,23 @@ function App() {
     })
   }
 
+  const handleIsHomeChange = () => {
+    setIsHome(false);
+  }
+
   return (
     <>
-      <Home />
+      {isHome && <Home onClick={handleIsHomeChange} />}
 
-      <div>
-        <Meals
-          data={meals}
-          numberOfPeople={numberOfPeople}
-          onChangeMealSelected={handleMealChange}
-          onChangeNumberOfPeople={setNumberOfPeople} />
-      </div>
+      {!isHome &&
+        <div>
+          <Meals
+            data={meals}
+            numberOfPeople={numberOfPeople}
+            onChangeMealSelected={handleMealChange}
+            onChangeNumberOfPeople={setNumberOfPeople} />
+        </div>
+      }
     </>
   )
 }
