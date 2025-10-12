@@ -1,3 +1,5 @@
+import Heading from "./Heading";
+
 export interface MealItem {
   name: string;
   price: number;
@@ -19,15 +21,14 @@ export default function Meals(
   }: MealsProps) {
 
   return (
-    <section className="bg-gray-200 min-h-screen pt-4">
-      <div className="flex p-2 bg-blue-900 justify-center text-white">
-        <h3 className="text-2xl font-bold">Meals Selection</h3>
-      </div>
+    <section className="pt-4">
 
-      <div className="flex flex-col items-center justify-center pt-10 gap-10">
+      <Heading>Meals Selection</Heading>
+
+      <div className="flex flex-col items-center justify-center pt-15 gap-10">
         {/* number of people */}
-        <div className="flex gap-2 items-center">
-          <label htmlFor="nop" className="font-bold">Number of People</label>
+        <div className="flex gap-5 items-center">
+          <label htmlFor="nop" className="font-bold text-white">Number of People</label>
           <input
             type="number"
             id="nop"
