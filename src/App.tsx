@@ -3,6 +3,7 @@ import Home from './components/Home.tsx'
 import Meals from './components/Meals.tsx'
 import type { MealItem } from './components/Meals.tsx';
 import NavBar from './components/NavBar.tsx';
+import Venue from './components/Venue.tsx';
 
 const sampleMeals: MealItem[] = [
   { name: "Breakfast", price: 50, selected: false },
@@ -63,6 +64,12 @@ function App() {
                 onChangeNumberOfPeople={setNumberOfPeople}
               />
             )}
+
+            {route === 'venue' && (
+              <Venue
+              />
+            )}
+
           </div>
         )}
       </div>

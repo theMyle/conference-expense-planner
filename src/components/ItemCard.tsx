@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
 
+type ItemCardProps = {
+    name: string;
+    capacity?: number;
+    price: number;
+    quantity: number;
+    quantityOnChange: (idx: number) => void;
+}
+
 export default function ItemCard() {
     // Constant for quantity of the item
     const [quantity, setQuantity] = useState(3);
@@ -98,7 +106,7 @@ export default function ItemCard() {
         // Whole card container
         <div style={cardStyle}>
             {/* Image of item */}
-            <img 
+            <img
                 src="image here"
                 style={imageStyle}
             />
