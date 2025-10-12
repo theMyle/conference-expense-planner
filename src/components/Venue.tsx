@@ -1,22 +1,39 @@
 import Heading from "./Heading";
 import ItemCard from "./ItemCard";
 
-interface VenueItem {
+export interface VenueItem {
     name: string;
     capacity: number;
     price: number;
-    count: number;
+    quantity: number;
+    image: string;
 }
 
-export default function Venue() {
+type VenueProps = {
+    data: VenueItem[];
+    quantityOnChange: (index: number, value: number) => void;
+}
+
+export default function Venue({ data, quantityOnChange }: VenueProps) {
     return (
         <section className="pt-4">
             <Heading>Venue</Heading>
 
             <div>
+                {data.map((venue, index) =>
+                    <ItemCard
+                        key={index}
+                        name={venue.name}
+                        price={venue.price}
+                        capacity={venue.capacity}
+                        quantity={venue.quantity}
+                        image={venue.image}
+                        quantityOnChange={quantityOnChange}
+                        index={index}
+                    />
+                )}
             </div>
 
-            <ItemCard name="jjj" price={200} quantity={12} image="https://res.cloudinary.com/rsc/image/upload/b_rgb:FFFFFF,c_pad,dpr_2.625,f_auto,h_214,q_auto,w_380/c_pad,h_214,w_380/F1809722-01?pgw=1" />
         </section>
     )
 }

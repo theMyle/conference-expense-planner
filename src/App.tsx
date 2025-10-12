@@ -3,15 +3,17 @@ import Home from './components/Home.tsx'
 import Meals from './components/Meals.tsx'
 import type { MealItem } from './components/Meals.tsx';
 import NavBar from './components/NavBar.tsx';
-import Venue from './components/Venue.tsx';
+import Venue, { type VenueItem } from './components/Venue.tsx';
 
 // data
 import mealItems from './data/mealItems.ts'
-// import venueItems from './data/venueItems.ts'
+import venueItems from './data/venueItems.ts'
 // import addonItems from './data/addonItems.ts'
 
 function App() {
   const [meals, setMeals] = useState<MealItem[]>(mealItems);
+  const [venues, setVenues] = useState<VenueItem[]>(venueItems);
+
   const [numberOfPeople, setNumberOfPeople] = useState(0);
   const [isHome, setIsHome] = useState(true);
   const [route, setRoute] = useState<'venue' | 'addons' | 'meals'>('venue');
@@ -20,7 +22,6 @@ function App() {
     setMeals(prevmeals => {
       const newmeals = [...prevmeals];
       newmeals[index].selected = !newmeals[index].selected;
-      console.log(newmeals[index].selected)
       return newmeals;
     })
   }
@@ -29,13 +30,21 @@ function App() {
     setIsHome(e => !e);
   }
 
+  const handleQuantityOnChange = (setter: React.Dispatch<React.SetStateAction<any[]>>) => {
+    return (index: number, value: number) => {
+      setter(prev => {
+        const newItem = [...prev]
+        newItem[index].quantity = value;
+        return newItem;
+      });
+    }
+  }
+
   return (
     <div className="relative min-h-screen bg-[#242424]">
 
-      {/* background image layer at 30% opacity; does not affect content */}
       <div className="absolute inset-0 bg-[url('https://wallpaperbat.com/img/902969-southwest-missouris-event-planning-guide.jpg')] bg-cover bg-center opacity-20 pointer-events-none"></div>
 
-      {/* content layer above background */}
       <div className="relative z-10">
         {isHome && <Home onClick={handleIsHomeChange} />}
 
@@ -66,6 +75,8 @@ function App() {
 
             {route === 'venue' && (
               <Venue
+                data={venues}
+                quantityOnChange={handleQuantityOnChange(setVenues)}
               />
             )}
 
