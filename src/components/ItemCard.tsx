@@ -1,18 +1,17 @@
 
 type ItemCardProps = {
+    index: number;
     name: string;
     capacity?: number;
     price: number;
     image?: string;
     quantity: number;
-    quantityOnChange: (newQuantity: number) => void;
+    quantityOnChange: (index: number, newQuantity: number) => void;
 };
 
-import React from 'react';
-
-export default function ItemCard({ name, capacity, price, image, quantity, quantityOnChange }: ItemCardProps) {
-    const handleIncrement = () => quantityOnChange(quantity + 1);
-    const handleDecrement = () => quantityOnChange(quantity > 0 ? quantity - 1 : 0);
+export default function ItemCard({ index, name, capacity, price, image, quantity, quantityOnChange }: ItemCardProps) {
+    const handleIncrement = () => quantityOnChange(index, quantity + 1);
+    const handleDecrement = () => quantityOnChange(index, quantity > 0 ? quantity - 1 : 0);
 
     return (
         <div className="w-64 bg-[#282229] rounded-2xl shadow-lg border border-[#61534e] text-[#F7EAD7] font-sans text-center flex flex-col overflow-hidden">
