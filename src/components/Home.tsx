@@ -1,148 +1,24 @@
-import React, { useState } from 'react';
+type HomeProps = {
+  onClick: () => void;
+}
+export default function Home({onClick}: HomeProps) {
 
-export default function Home() {
-    // Constant for quantity of the item
-    const [quantity, setQuantity] = useState(3);
-    //------------------------------------------------------
-    // Constant for hover effects of buttons
-    const [isHoveredMinus, setIsHoveredMinus] = useState(false);
-    const [isHoveredPlus, setIsHoveredPlus] = useState(false);
-    //------------------------------------------------------
-    // Constant for plus and minus buttons
-    const handleIncrement = () => {
-        setQuantity(prevQuantity => prevQuantity + 1);
-    };
-    // +
-    const handleDecrement = () => {
-        if (quantity > 0) {
-            setQuantity(prevQuantity => prevQuantity - 1);
-        }
-    };
-    //------------------------------------------------------
-    //Constants for image card display
-    const cardStyle = {
-        width: '250px',
-        border: '1px solid #e0e0e0',
-        borderRadius: '12px',
-        boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
-        fontFamily: 'Arial, sans-serif',
-        textAlign: 'center' as const,
-        backgroundColor: '#ffffff',
-    };
-    // +
-    const imageStyle = {
-        width: '100%',
-        height: '150px',
-        objectFit: 'cover' as const,
-    };
-    // +
-    const contentStyle = {
-        padding: '16px',
-    };
-    // +
-    const titleStyle = {
-        fontSize: '1.25rem',
-        fontWeight: 'bold',
-        margin: '10px 0 5px 0',
-        color: '#333',
-    };
-    // +
-    const capacityStyle = {
-        fontSize: '1rem',
-        margin: '0 0 15px 0',
-        color: '#666',
-    };
-    // +
-    const priceStyle = {
-        fontSize: '1.1rem',
-        fontWeight: 'bold',
-        margin: '0 0 20px 0',
-        color: '#444',
-    };
-    // +
-    const controlsStyle = {
-        display: 'flex' as const,
-        justifyContent: 'center' as const,
-        alignItems: 'center' as const,
-        gap: '20px',
-    };
-    // +
-    const quantityTextStyle = {
-        fontSize: '1.2rem',
-        fontWeight: 'bold' as const,
-        minWidth: '20px',
-        color: "black",
-    };
-    //------------------------------------------------------
-    //Constants for plus and minus buttons hover style
-    const buttonStyleMinus = {
-        backgroundColor: isHoveredMinus ? "rgb(72, 203, 255)" : "rgb(18, 168, 228)",
-        border: "none",
-        borderRadius: "10px",
-        padding: "12px 16px",
-        cursor: "pointer" as const,
-        transition: "background-color 0.3s ease",
-
-    };
-    // +
-    const buttonStylePlus = {
-        backgroundColor: isHoveredPlus ? "rgb(94, 94, 255)" : "rgb(38, 38, 219)",
-        border: "none",
-        borderRadius: "10px",
-        padding: "12px 16px",
-        cursor: "pointer" as const,
-        transition: "background-color 0.3s ease",
-    };
-    //------------------------------------------------------
-    return (
-        // Whole card container
-        <div style={cardStyle}>
-            {/* Image of item */}
-            <img 
-                src="image here"
-                style={imageStyle}
-            />
-            {/* ------------------------------------------ */}
-            {/* Text details of item */}
-            <div style={contentStyle}>
-                <h3 style={titleStyle}>name here</h3>
-                <p style={capacityStyle}>(Capacity: number)</p>
-                <p style={priceStyle}>price here</p>
-                {/* ------------------------------------------ */}
-                <div style={controlsStyle}>
-                    {/* Minus Button */}
-                    <button
-                        style={buttonStyleMinus}
-                        onMouseEnter={() => setIsHoveredMinus(true)}
-                        onMouseLeave={() => setIsHoveredMinus(false)}
-                        onClick={handleDecrement}
-                    >
-                        <img
-                            src="icons/minus-button.svg"
-                            alt="remove quantity"
-                            height="10"
-                            width="10"
-                        />
-                    </button>
-                    {/* ------------------------------------------ */}
-                    <span style={quantityTextStyle}>{quantity}</span>
-                    {/* ------------------------------------------ */}
-                    {/* Plus Button */}
-                    <button
-                        style={buttonStylePlus}
-                        onMouseEnter={() => setIsHoveredPlus(true)}
-                        onMouseLeave={() => setIsHoveredPlus(false)}
-                        onClick={handleIncrement}
-                    >
-                        <img
-                            src="icons/plus-button.svg"
-                            alt="add quantity"
-                            height="10"
-                            width="10"
-                        />
-                    </button>
-                </div>
-            </div>
+  return (
+    <>
+      <div className="flex items-center justify-center min-h-screen px-20">
+        <div className="absolute inset-0 bg-[url('https://wallpaperbat.com/img/902969-southwest-missouris-event-planning-guide.jpg')] bg-cover bg-center opacity-30 -z-10 backdrop-blur-lg"></div>
+        <div className="flex-1 flex items-center justify-center flex-col gap-5">
+          <h1 className="text-5xl font-bold text-[#F7EAD7] font-sans ">Conference Expense Planner</h1>
+          <p className="text-2xl">Plan your next major event with us!</p>
+          <button className="bg-[#e99d7e] font-bold text-2xl px-8 py-3 border rounded-4xl shadow hover:bg-[#DF8B64] transition duration-200 text-[#1C1C1C]">Get Started</button>
         </div>
-    );
+
+        <div className="flex-1 flex items-center justify-center flex-col gap-3 text-2xl font-bold text-justify px-20 text-[#E5D3AE]">
+          <p>Luminary Events is the all-in-one platform built to transform complex planning into seamless execution. We centralize everything for event managers: attendee registration, speaker logistics, scheduling, and budget tracking. By replacing disjointed tools with a single, intuitive hub, we ensure your team focuses less on administration and more on crafting a brilliant experience.</p>
+          <p>The app provides a smooth, personalized experience for attendees with mobile schedules, interactive maps, and real-time networking. For organizers, powerful analytics offer immediate insights for data-driven decisions. Luminary Events turns logistical nightmares into streamlined processes, ensuring every part of your conference is organized and effortless.</p>
+          <p>We help you create gatherings that are truly luminary—shining, inspiring, and unforgettable. Take control of your next conference with the confidence that every logistical knot has been tied, allowing you to enjoy the glow of a perfectly executed event.</p> 
+        </div>
+      </div>
+    </>
+  )
 }
