@@ -66,63 +66,81 @@ const Meals: React.FC<MealsProps> = ({ data = [], maxPeople = 20, onChange }) =>
   };
 
   return (
-    <section className="max-w-lg mx-auto my-10">
-      {/* 💠 Header Section */}
-      <div className="bg-sky-700 text-white rounded-t-lg px-6 py-4 shadow-md">
-        <h1 className="text-3xl font-bold tracking-wide">Meal Selection</h1>
-        <p className="text-sky-100 text-sm mt-1">
-          Choose the meals and number of people below to calculate total cost.
+    <div className="min-h-screen flex flex-col bg-sky-50">
+      {/* 💠 Header */}
+      <header className="bg-sky-700 text-white px-8 py-6 shadow-lg">
+        <h1 className="text-4xl font-bold tracking-wide">Meal Selection</h1>
+        <p className="text-sky-100 text-base mt-1">
+          Choose your meals and enter the number of people to calculate your total.
         </p>
-      </div>
+      </header>
 
-      <div className="bg-white border border-sky-200 p-6 rounded-b-lg shadow-sm">
-        {/* Number of people dropdown */}
-        <div className="flex items-center justify-center mb-6">
-          <label className="mr-3 font-medium text-sky-700">
+      {/* 💧 Main Content */}
+      <main className="flex-grow px-8 py-10">
+        {/* Search bar for number of people */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+          <label className="font-semibold text-sky-800 text-lg">
             Number of people:
           </label>
-          <select
-            value={String(numPeople)}
-            onChange={(e) => handleNumPeopleChange(e.target.value)}
-            className="border border-sky-400 rounded px-3 py-2 text-black font-medium bg-white focus:outline-none focus:ring-2 focus:ring-sky-400"
-          >
-            {[...Array(maxPeople + 1).keys()].map((n) => (
-              <option key={n} value={n} className="text-black">
-                {n}
-              </option>
-            ))}
-          </select>
+
+          <div className="relative w-64">
+            <input
+              type="number"
+              value={numPeople || ""}
+              onChange={(e) => handleNumPeopleChange(e.target.value)}
+              placeholder="Enter number of people..."
+              className="w-full border border-sky-400 rounded-lg px-4 py-2 text-black bg-white shadow-sm
+                         focus:outline-none focus:ring-2 focus:ring-sky-400 pl-10"
+            />
+            {/* Search icon */}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="absolute left-3 top-2.5 h-5 w-5 text-sky-500"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"
+              />
+            </svg>
+          </div>
         </div>
 
-        {/* Meal list with checkboxes */}
-        <div className="space-y-4">
+        {/* Meal cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {meals.map((meal) => {
             const subtotal = meal.selected ? numPeople * meal.price : 0;
             return (
               <div
                 key={meal.name}
-                className="flex justify-between items-center bg-sky-50 p-4 rounded-lg shadow-sm border border-sky-100"
+                className={`flex flex-col justify-between bg-white border-2 ${
+                  meal.selected ? "border-sky-500" : "border-sky-100"
+                } p-6 rounded-xl shadow-md transition-all duration-200 hover:shadow-lg`}
               >
-                <label className="flex items-center gap-3">
+                <div className="flex items-center mb-4">
                   <input
                     type="checkbox"
                     checked={!!meal.selected}
                     onChange={() => toggleMeal(meal.name)}
-                    className="w-5 h-5 text-sky-600 accent-sky-600"
+                    className="w-5 h-5 mr-3 accent-sky-600"
                   />
                   <div>
-                    <div className="font-semibold text-sky-800">
+                    <div className="text-xl font-semibold text-sky-800">
                       {meal.name}
                     </div>
                     <div className="text-sm text-sky-600">
                       ${meal.price} per person
                     </div>
                   </div>
-                </label>
+                </div>
 
-                <div className="text-right">
+                <div className="text-right mt-auto">
                   <div className="text-xs text-sky-500">Subtotal</div>
-                  <div className="font-semibold text-sky-700">
+                  <div className="font-semibold text-sky-700 text-lg">
                     ${formatCurrency(subtotal)}
                   </div>
                 </div>
@@ -132,14 +150,19 @@ const Meals: React.FC<MealsProps> = ({ data = [], maxPeople = 20, onChange }) =>
         </div>
 
         {/* Total */}
-        <div className="mt-6 bg-sky-100 p-4 rounded-lg border border-sky-200 text-center">
-          <div className="text-sm text-sky-600">Total Cost</div>
-          <div className="text-xl font-bold text-sky-800">
+        <div className="mt-10 text-center bg-white border border-sky-200 p-6 rounded-lg shadow-md">
+          <div className="text-lg text-sky-600 font-medium">Total Cost</div>
+          <div className="text-3xl font-bold text-sky-800 mt-2">
             ${formatCurrency(totalCost)}
           </div>
         </div>
-      </div>
-    </section>
+      </main>
+
+      {/* 💬 Footer */}
+      <footer className="bg-sky-700 text-white text-center py-4 mt-auto">
+        <p className="text-sm">© 2025 Meal Selection App — All Rights Reserved</p>
+      </footer>
+    </div>
   );
 };
 
