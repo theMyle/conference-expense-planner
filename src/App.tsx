@@ -1,9 +1,12 @@
 import Home from './components/Home.tsx'
+import Meals from './components/Meals.tsx'
 
 function App() {
   return (
     <>
-      <Home />
+      
+      <Meals data={[]} onChange={() => {}} />
+      
     </>
   )
 }
