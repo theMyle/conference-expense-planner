@@ -8,11 +8,14 @@ import Venue, { type VenueItem } from './components/Venue.tsx';
 // data
 import mealItems from './data/mealItems.ts'
 import venueItems from './data/venueItems.ts'
-// import addonItems from './data/addonItems.ts'
+import type { AddonItem } from './components/Addons.tsx';
+import Addons from './components/Addons.tsx';
+import addonItems from './data/addonItems.ts'
 
 function App() {
   const [meals, setMeals] = useState<MealItem[]>(mealItems);
   const [venues, setVenues] = useState<VenueItem[]>(venueItems);
+  const [addons, setAddons] = useState<AddonItem[]>(addonItems);
 
   const [numberOfPeople, setNumberOfPeople] = useState(0);
   const [isHome, setIsHome] = useState(true);
@@ -77,6 +80,13 @@ function App() {
               <Venue
                 data={venues}
                 quantityOnChange={handleQuantityOnChange(setVenues)}
+              />
+            )}
+
+            {route === 'addons' && (
+              <Addons
+                data={addons}
+                quantityOnChange={handleQuantityOnChange(setAddons)}
               />
             )}
 
