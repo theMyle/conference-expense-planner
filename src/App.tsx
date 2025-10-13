@@ -11,6 +11,7 @@ import venueItems from './data/venueItems.ts'
 import type { AddonItem } from './components/Addons.tsx';
 import Addons from './components/Addons.tsx';
 import addonItems from './data/addonItems.ts'
+import Summary from './components/Summary.tsx';
 
 function App() {
   const [meals, setMeals] = useState<MealItem[]>(mealItems);
@@ -19,7 +20,12 @@ function App() {
 
   const [numberOfPeople, setNumberOfPeople] = useState(0);
   const [isHome, setIsHome] = useState(true);
+  const [showSummary, setShowSummary] = useState(false);
   const [route, setRoute] = useState<'venue' | 'addons' | 'meals'>('venue');
+
+  const toggleSummary = () => {
+    setShowSummary(e => !e);
+  }
 
   const handleMealChange = (index: number) => {
     setMeals(prevmeals => {
@@ -64,7 +70,7 @@ function App() {
               toMeals={() => {
                 setRoute('meals')
               }}
-              toSummary={() => { }}
+              toSummary={() => toggleSummary()}
             />
 
             {route === 'meals' && (
@@ -89,6 +95,8 @@ function App() {
                 quantityOnChange={handleQuantityOnChange(setAddons)}
               />
             )}
+
+            {showSummary && <Summary toggle={toggleSummary} />}
 
           </div>
         )}

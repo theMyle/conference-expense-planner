@@ -16,7 +16,7 @@ type AddonProps = {
 export default function Addons({ data, quantityOnChange }: AddonProps) {
     return (
         <section className="pt-4">
-            <Heading>Venue</Heading>
+            <Heading>Add-ons</Heading>
 
             <div className="flex justify-center">
                 <div className="flex flex-wrap gap-2 pt-4 gap-y-4 w-264 ">
