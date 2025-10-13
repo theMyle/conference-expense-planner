@@ -12,6 +12,7 @@ const addonItems: AddonItem[] = [
         name: "Speaker",
         price: 35,
         quantity: 0,
+        
         image: "https://res.cloudinary.com/dnpkvlbae/image/fetch/c_auto,f_auto,q_auto:best,w_800/https://s3.infra.brandquad.io/accounts-media/SHRP/DAM/origin/982a7834-34cc-11ed-acce-6a55b69e67a7.jpg"
     },
     {
@@ -24,12 +25,14 @@ const addonItems: AddonItem[] = [
         name: "Whiteboards",
         price: 80,
         quantity: 0,
+        
         image: "https://www.patboard.com/wp-content/uploads/2020/04/Lintex-ONE-Mobile-Whiteboard-Black-1507x1960-1.jpg"
     },
     {
         name: "Signage",
         price: 80,
         quantity: 0,
+        
         image: "https://i.pinimg.com/originals/fc/8f/d8/fc8fd804230dd58f9f5d794ca42d8f12.jpg"
     },
 ];
