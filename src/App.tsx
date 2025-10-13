@@ -96,7 +96,13 @@ function App() {
               />
             )}
 
-            {showSummary && <Summary toggle={toggleSummary} />}
+            {showSummary && <Summary
+              toggle={toggleSummary}
+              venues={venueItems}
+              addons={addonItems}
+              meals={mealItems}
+              mealsNoOfPeople={numberOfPeople}
+            />}
 
           </div>
         )}

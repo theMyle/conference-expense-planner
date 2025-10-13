@@ -38,7 +38,7 @@ const venueItems: VenueItem[] = [
     {
         name: "Small meeting room",
         price: 1100,
-        quantity: 50,
+        quantity: 0,
         capacity: 5,
         image: "https://www.peerspace.com/resources/wp-content/uploads/london-cozy-modern-6-person-meeting-room-1024x683.webp"
     },

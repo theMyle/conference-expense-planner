@@ -19,7 +19,6 @@ export default function Meals(
     onChangeMealSelected,
     onChangeNumberOfPeople
   }: MealsProps) {
-
   return (
     <section className="pt-4">
 
