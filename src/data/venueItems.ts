@@ -6,7 +6,7 @@ const venueItems: VenueItem[] = [
         price: 3500,
         quantity: 0,
         capacity: 15,
-        image: ""
+        image: "https://www.appliedglobal.com/wp-content/uploads/2023/04/5-Most-Important-Conference-Room-Technologies-2048x1152.png"
     },
 
     // picture nalang kulang. mga image: _________
@@ -16,7 +16,7 @@ const venueItems: VenueItem[] = [
         price: 5500,
         quantity: 0,
         capacity: 200,
-        image: ""
+        image: "https://www.appliedglobal.com/wp-content/uploads/2022/01/6-Unique-Considerations-for-AV-Design-in-Your-Auditorium-2048x1152.png"
     },
 
     {
@@ -24,7 +24,7 @@ const venueItems: VenueItem[] = [
         price: 700,
         quantity: 0,
         capacity: 50,
-        image: ""
+        image: "https://ccsprojects.com/wp-content/uploads/2020/08/WellSky-4504-small.jpg"
     },
 
     {
@@ -32,7 +32,7 @@ const venueItems: VenueItem[] = [
         price: 900,
         quantity: 0,
         capacity: 10,
-        image: ""
+        image: "https://www.webex.com/content/dam/www/us/en/images/workspaces/large-meeting-room/modular/large-modular-hero-new.jpg"
     },
 
     {
